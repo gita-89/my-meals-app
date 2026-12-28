@@ -1,8 +1,10 @@
 package com.codedhaara.mealsapp.navigation
 
+import android.util.Log
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -24,16 +26,17 @@ fun AppNavHost(modifier: Modifier = Modifier) {
         }
         composable(
             route = Screen.MealDetail.route
-//                   + "?text={text}",
-//            arguments = listOf(
-//                navArgument("text") {
-//                    type = NavType.StringType
-//                    nullable = true
-//                }
+                    + "?mealId={mealId}",
+            arguments = listOf(
+                navArgument("mealId") {
+                    type = NavType.StringType
+                }
+            )
             )
          {
-           // MealDetailScreen(text = it.arguments?.getString("text"))
-            MealDetailScreen()
+             val mealId = it.arguments?.getString("mealId") ?: throw Exception("meal id not Found")
+
+             MealDetailScreen(mealId = mealId)
         }
     }
 

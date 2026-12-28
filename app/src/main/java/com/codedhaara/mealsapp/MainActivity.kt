@@ -38,70 +38,25 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MealsAppTheme {
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    topBar = { AppTopBar() },
-                ) { innerPadding ->
-                    AppNavHost(modifier = Modifier.padding(innerPadding))
+//                Scaffold(
+//                    modifier = Modifier.fillMaxSize(),
+//                    topBar = { AppTopBar() },
+//                ) { innerPadding ->
+                    AppNavHost(modifier = Modifier)
 //                    HomeScreen(modifier = Modifier.padding(innerPadding))
                 }
-            }
+//            }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun AppTopBar() {
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 20.dp),
-        horizontalAlignment = Alignment.Start
-    ) {
-        Text(
-            "What are you ",
-            modifier = Modifier.padding(start =16.dp, top = 20.dp),
-            fontWeight = FontWeight(800),
-            fontSize = 36.sp,
-            lineHeight = 40.sp,
-        )
-        Text(
-            text = "cooking today?",
-            modifier = Modifier.padding(start = 16.dp),
-            fontWeight = FontWeight(800),
-            fontSize = 36.sp,
-            lineHeight = 40.sp,
-        )
 
-        SearchBar(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            query = "",
-            onQueryChange = { },
-            onSearch = {},
-            active = false,
-            onActiveChange = { },
-            windowInsets = WindowInsets(0.dp),
-            placeholder = { Text("Search a meal or ingredient") },
-            leadingIcon = {
-                Icon(
-                    painter = painterResource(R.drawable.icon_search),
-                    contentDescription = "Search Icon",
-                )
-            }
-        ) {
-        }
-    }
-}
-
-@Preview
-@Composable
-fun TopBarPreview() {
-    MealsAppTheme {
-        AppTopBar()
-    }
-}
+//@Preview
+//@Composable
+//fun TopBarPreview() {
+//    MealsAppTheme {
+//        AppTopBar()
+//    }
+//}
 
