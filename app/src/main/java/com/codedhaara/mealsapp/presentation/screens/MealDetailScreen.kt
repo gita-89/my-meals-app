@@ -8,11 +8,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -150,7 +153,9 @@ fun MealsTopBar(modifier: Modifier = Modifier, scrollBehavior: TopAppBarScrollBe
     val fraction = scrollBehavior.state.collapsedFraction
     val painter = rememberAsyncImagePainter(model = mealImg)
 
-    val barHeight = lerp(220.dp, 64.dp, fraction)
+    val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val barHeight = lerp(220.dp, 64.dp + statusBarHeight, fraction)
+
     Box(
         Modifier
             .height(barHeight)
