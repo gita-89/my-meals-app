@@ -22,4 +22,8 @@ class MealsRepository(
         return apiClient.api.getMealsByCountry(country).meals
     }
 
+    suspend fun getMealsById(Id: String): Meal{
+        return apiClient.api.getMealById(Id).meals.first()
+    }
+
 }

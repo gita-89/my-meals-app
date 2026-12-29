@@ -19,6 +19,9 @@ interface MealsApiService {
 
     @GET ("filter.php")
     suspend fun getMealsByCountry(@Query("a") country: String,) : MealsListResponse
+
+    @GET("lookup.php")
+    suspend fun getMealById(@Query(value= "i") id : String) : MealsListResponse
 }
 
 
