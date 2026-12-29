@@ -3,20 +3,28 @@ package com.codedhaara.mealsapp.presentation.screens
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.style.ExperimentalFoundationStyleApi
 import androidx.compose.foundation.style.graphicsLayer
 import androidx.compose.foundation.style.lerp
 import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -33,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.rememberAsyncImagePainter
 import com.codedhaara.mealsapp.presentation.viewmodels.MealsViewModel
+import com.codedhaara.mealsapp.presentation.widgets.TagListItem
 
 @OptIn(ExperimentalFoundationStyleApi::class)
 @Composable
@@ -68,27 +77,62 @@ fun MealDetailScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                contentPadding = PaddingValues(16.dp)
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 currentMeal.strTags?.let {
                     val tags = mealsViewModel.getMealTags(it)
                     if (tags.isNotEmpty()) {
                         item {
                             LazyRow(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = 16.dp)
+                                modifier = Modifier.fillMaxWidth()
                             ) {
                                 items(tags) { tag ->
+                                    TagListItem(modifier, tag)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    Text(
+                        text = "Ingredients",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                }
+
+                item {
+                    val ingredientMeasures = mealsViewModel.getIngredientMeasures(currentMeal)
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(2),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 1200.dp),
+                        userScrollEnabled = false,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(ingredientMeasures) { (ingredient, measure) ->
+                            Box(
+                                modifier = Modifier
+                                    .background(color = Color.DarkGray, shape = RoundedCornerShape(8.dp))
+                                    .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(8.dp))
+                                    .padding(12.dp)
+                            ) {
+                                Column {
                                     Text(
-                                        text = tag,
+                                        text = ingredient,
                                         color = Color.White,
-                                        modifier = Modifier
-                                            .padding(end = 8.dp)
-                                            .background(color = Color.DarkGray, shape = RoundedCornerShape(16.dp))
-                                            .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(16.dp))
-                                            .padding(horizontal = 12.dp, vertical = 6.dp)
+
                                     )
+                                    if (measure.isNotBlank()) {
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(
+                                            text = measure,
+                                            color = Color.LightGray,
+                                        )
+                                    }
                                 }
                             }
                         }
