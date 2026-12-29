@@ -1,6 +1,7 @@
 package com.codedhaara.mealsapp.presentation.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -81,9 +82,11 @@ fun MealDetailScreen(
                                 items(tags) { tag ->
                                     Text(
                                         text = tag,
+                                        color = Color.White,
                                         modifier = Modifier
                                             .padding(end = 8.dp)
-                                            .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(8.dp))
+                                            .background(color = Color.DarkGray, shape = RoundedCornerShape(16.dp))
+                                            .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(16.dp))
                                             .padding(horizontal = 12.dp, vertical = 6.dp)
                                     )
                                 }
