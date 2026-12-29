@@ -1,6 +1,10 @@
 package com.codedhaara.mealsapp.navigation
 
-sealed class Screen (val route: String) {
-    object Home: Screen("home")
-    object MealDetail: Screen("meal_detail")
-}
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object Home : NavKey
+
+@Serializable
+data class MealDetail(val mealId: String) : NavKey

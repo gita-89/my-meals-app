@@ -2,40 +2,41 @@ package com.codedhaara.mealsapp.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
 import com.codedhaara.mealsapp.presentation.screens.HomeScreen
 import com.codedhaara.mealsapp.presentation.screens.MealDetailScreen
 
 
 @Composable
-fun AppNavHost(modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
-    NavHost(
-        navController = navController,
-        startDestination = "home",
-        modifier = modifier
-    ) {
-        composable(route = Screen.Home.route) {
-            HomeScreen(modifier = modifier, navController = navController)
-        }
-        composable(
-            route = Screen.MealDetail.route
-                    + "?mealId={mealId}",
-            arguments = listOf(
-                navArgument("mealId") {
-                    type = NavType.StringType
-                }
-            )
-            )
-         {
-             val mealId = it.arguments?.getString("mealId") ?: throw Exception("meal id not Found")
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+) {
+    val backStack = rememberNavBackStack(Home)
 
-             MealDetailScreen(mealId = mealId)
+    NavDisplay(
+        backStack = backStack,
+        modifier = modifier,
+        onBack = { backStack.removeLastOrNull() },
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator()
+        ),
+        entryProvider = entryProvider {
+            entry<Home> {
+                HomeScreen(
+                    modifier = modifier,
+                    onMealClick = { mealId ->
+                        backStack.add(MealDetail(mealId))
+                    }
+                )
+            }
+            entry<MealDetail> { key ->
+                MealDetailScreen(mealId = key.mealId)
+            }
         }
-    }
-
+    )
 }

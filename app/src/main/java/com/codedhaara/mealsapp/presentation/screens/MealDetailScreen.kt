@@ -46,7 +46,6 @@ import coil3.compose.rememberAsyncImagePainter
 import com.codedhaara.mealsapp.presentation.viewmodels.MealsViewModel
 import com.codedhaara.mealsapp.presentation.widgets.TagListItem
 
-@OptIn(ExperimentalFoundationStyleApi::class)
 @Composable
 fun MealDetailScreen(
     modifier: Modifier = Modifier,
