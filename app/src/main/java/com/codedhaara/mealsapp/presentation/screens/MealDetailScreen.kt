@@ -1,5 +1,7 @@
 package com.codedhaara.mealsapp.presentation.screens
 
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,7 +52,9 @@ import com.codedhaara.mealsapp.presentation.widgets.TagListItem
 fun MealDetailScreen(
     modifier: Modifier = Modifier,
     mealId: String,
-    mealsViewModel: MealsViewModel = viewModel()
+    mealsViewModel: MealsViewModel = viewModel(),
+    sharedTransitionScope: SharedTransitionScope,
+    animatedVisibilityScope: AnimatedVisibilityScope,
 ) {
 
     LaunchedEffect(Unit) {
@@ -72,6 +76,9 @@ fun MealDetailScreen(
                     scrollBehavior = scrollBehavior,
                     mealName = currentMeal.strMeal,
                     mealImg = currentMeal.strMealThumb,
+                    sharedTransitionScope = sharedTransitionScope,
+                    animatedVisibilityScope = animatedVisibilityScope,
+                    mealId = meal.idMeal,
                 )
             }
         ) { innerPadding ->
@@ -118,8 +125,15 @@ fun MealDetailScreen(
                         items(ingredientMeasures) { (ingredient, measure) ->
                             Box(
                                 modifier = Modifier
-                                    .background(color = Color.DarkGray, shape = RoundedCornerShape(8.dp))
-                                    .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(8.dp))
+                                    .background(
+                                        color = Color.DarkGray,
+                                        shape = RoundedCornerShape(8.dp)
+                                    )
+                                    .border(
+                                        width = 1.dp,
+                                        color = Color.Gray,
+                                        shape = RoundedCornerShape(8.dp)
+                                    )
                                     .padding(12.dp)
                             ) {
                                 Column {
@@ -127,7 +141,7 @@ fun MealDetailScreen(
                                         text = ingredient,
                                         color = Color.White,
 
-                                    )
+                                        )
                                     if (measure.isNotBlank()) {
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
@@ -148,30 +162,44 @@ fun MealDetailScreen(
 
 @OptIn(ExperimentalFoundationStyleApi::class)
 @Composable
-fun MealsTopBar(modifier: Modifier = Modifier, scrollBehavior: TopAppBarScrollBehavior, mealName: String, mealImg: String) {
+fun MealsTopBar(
+    modifier: Modifier = Modifier,
+    scrollBehavior: TopAppBarScrollBehavior,
+    mealId: String,
+    mealName: String,
+    mealImg: String,
+    sharedTransitionScope: SharedTransitionScope,
+    animatedVisibilityScope: AnimatedVisibilityScope
+) {
     val fraction = scrollBehavior.state.collapsedFraction
     val painter = rememberAsyncImagePainter(model = mealImg)
 
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val barHeight = lerp(220.dp, 64.dp + statusBarHeight, fraction)
 
-    Box(
-        Modifier
-            .height(barHeight)
-            .fillMaxWidth()
-    ) {
-        Image(
-            painter,
-            null,
+    with(sharedTransitionScope) {
+        Box(
             Modifier
-                .fillMaxSize()
-                .graphicsLayer { alpha = 1f - fraction },
-            contentScale = ContentScale.FillWidth
-        )
-        LargeTopAppBar(
-            title = { Text(mealName) },
-            colors = TopAppBarDefaults.topAppBarColors(Color.Transparent),
-            scrollBehavior = scrollBehavior
-        )
+                .height(barHeight)
+                .fillMaxWidth()
+        ) {
+            Image(
+                painter,
+                null,
+                Modifier
+                    .sharedElement(
+                        sharedTransitionScope.rememberSharedContentState(key = "image-$mealId"),
+                        animatedVisibilityScope = animatedVisibilityScope
+                    )
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = 1f - fraction },
+                contentScale = ContentScale.FillWidth
+            )
+            LargeTopAppBar(
+                title = { Text(mealName) },
+                colors = TopAppBarDefaults.topAppBarColors(Color.Transparent),
+                scrollBehavior = scrollBehavior
+            )
+        }
     }
 }

@@ -1,6 +1,9 @@
 package com.codedhaara.mealsapp.presentation.screens
 
 
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -9,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SearchBar
@@ -33,6 +37,8 @@ import com.codedhaara.mealsapp.presentation.widgets.MealByCountryItem
 @Composable
 fun HomeScreen(
     modifier: Modifier,
+    sharedTransitionScope: SharedTransitionScope,
+    animatedVisibilityScope: AnimatedVisibilityScope,
     onMealClick: (String) -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
@@ -72,11 +78,15 @@ fun HomeScreen(
                 CountryListItem(modifier = Modifier.padding(horizontal = 10.dp), it.strCountry)
             }
         }
+
         LazyRow {
-            items(state.mealsByCountry) {
+            items(state.mealsByCountry) { item ->
                 MealByCountryItem(
-                    meal = it,
-                    onClickMeal = { onMealClick(it.idMeal) }
+                    meal = item,
+                    onClickMeal = { onMealClick(item.idMeal) },
+                    sharedTransitionScope = sharedTransitionScope,
+                    animatedVisibilityScope = animatedVisibilityScope,
+                    index = item.idMeal,
                 )
             }
         }

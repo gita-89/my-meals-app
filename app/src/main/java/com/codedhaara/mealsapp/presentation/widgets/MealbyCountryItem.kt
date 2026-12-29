@@ -1,5 +1,7 @@
 package com.codedhaara.mealsapp.presentation.widgets
 
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -11,10 +13,28 @@ import coil3.compose.AsyncImage
 import com.codedhaara.mealsapp.domain.entity.Meal
 
 @Composable
-fun MealByCountryItem(modifier: Modifier = Modifier, meal: Meal, onClickMeal:()->Unit) {
-    Column(modifier = modifier.padding(15.dp).clickable( onClick = onClickMeal)
-    ){
-        AsyncImage(model = meal.strMealThumb, contentDescription = null)
-        Text(meal.strMeal)
+fun MealByCountryItem(
+    modifier: Modifier = Modifier,
+    meal: Meal,
+    onClickMeal: () -> Unit,
+    index: String,
+    sharedTransitionScope: SharedTransitionScope,
+    animatedVisibilityScope: AnimatedVisibilityScope
+) {
+    with(sharedTransitionScope) {
+        Column(
+            modifier = modifier
+                .padding(15.dp)
+                .clickable(onClick = onClickMeal)
+        ) {
+            AsyncImage(
+                model = meal.strMealThumb, contentDescription = null,
+                modifier = Modifier.sharedElement(
+                    sharedTransitionScope.rememberSharedContentState(key = "image-$index"),
+                    animatedVisibilityScope = animatedVisibilityScope
+                )
+            )
+            Text(meal.strMeal)
+        }
     }
 }
