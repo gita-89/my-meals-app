@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -126,27 +127,27 @@ fun MealDetailScreen(
                             Box(
                                 modifier = Modifier
                                     .background(
-                                        color = Color.DarkGray,
-                                        shape = RoundedCornerShape(8.dp)
+                                        color = Color.White,
+                                        shape = RoundedCornerShape(20.dp)
                                     )
-                                    .border(
-                                        width = 1.dp,
-                                        color = Color.Gray,
-                                        shape = RoundedCornerShape(8.dp)
-                                    )
+                                    .height(120.dp)
                                     .padding(12.dp)
                             ) {
-                                Column {
+                                Column(
+                                    modifier= Modifier.fillMaxSize(),
+                                    verticalArrangement = Arrangement.SpaceEvenly,
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
                                     Text(
                                         text = ingredient,
-                                        color = Color.White,
+                                        color = Color.Black,
 
                                         )
                                     if (measure.isNotBlank()) {
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
                                             text = measure,
-                                            color = Color.LightGray,
+                                            color = Color.Black,
                                         )
                                     }
                                 }
