@@ -40,8 +40,6 @@ fun HomeScreen(
     navController: NavController,
     viewModel: HomeViewModel = viewModel()
 ) {
-//    val categoriesList = viewModel.uiState.collectAsState().value.categories
-//    val countryList by viewModel.uiState.collectAsState().value.countries
 
     val state by viewModel.uiState.collectAsState()
 

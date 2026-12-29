@@ -35,4 +35,9 @@ class MealsViewModel: ViewModel() {
              }
          }
     }
+
+    fun getMealTags(fullString: String?): List<String> {
+        if (fullString.isNullOrBlank()) return emptyList()
+        return fullString.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+    }
 }

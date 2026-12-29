@@ -1,7 +1,5 @@
 package com.codedhaara.mealsapp.navigation
 
-import android.util.Log
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavType
