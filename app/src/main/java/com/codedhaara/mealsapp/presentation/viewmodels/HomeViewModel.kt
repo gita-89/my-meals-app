@@ -7,11 +7,13 @@ import com.codedhaara.mealsapp.domain.entity.Category
 import com.codedhaara.mealsapp.domain.entity.Country
 import com.codedhaara.mealsapp.domain.entity.Meal
 import com.codedhaara.mealsapp.domain.repository.MealsRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 data class HomeUiState(
     val isLoading: Boolean = false,
@@ -47,7 +49,7 @@ class HomeViewModel(
 
     fun getCategories() {
         viewModelScope.launch {
-
+            delay(2000.milliseconds)
             val categories = mealsRepository.getCategories()
 
             _uiState.update { state ->
