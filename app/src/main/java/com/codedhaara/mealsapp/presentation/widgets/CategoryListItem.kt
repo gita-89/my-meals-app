@@ -33,7 +33,7 @@ fun CategoryListItem(
     thumbnail :String ,
     categoryTitle: String,
     description: String,
-    isLoading: Boolean
+    isLoading: Boolean = false
 ) {
     val brush = rememberShimmerBrush()
 
@@ -54,7 +54,7 @@ fun CategoryListItem(
                 )
                 .padding(4.dp)
                 .clip(CircleShape)
-                .then( if(isLoading) Modifier.background(brush) else Modifier)
+                .then(if (isLoading) Modifier.background(brush) else Modifier)
         ) {
             AsyncImage(
                 model = thumbnail,
@@ -65,12 +65,42 @@ fun CategoryListItem(
         Spacer(
             modifier = Modifier.height(5.dp)
         )
-        Text(text =categoryTitle,
+        Text(
+            text = categoryTitle,
             style = TextStyle(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 18.sp,
             ),
-            modifier = if(isLoading) Modifier.background(brush) else Modifier
+            modifier = if (isLoading) Modifier.background(brush) else Modifier
+        )
+    }
+}
+
+@Composable
+fun CategoryListItemShimmer(
+    modifier: Modifier = Modifier
+) {
+    val brush = rememberShimmerBrush()
+
+    Column(
+        modifier = modifier.padding(end = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .size(80.dp)
+                .clip(CircleShape)
+                .background(brush)
+        )
+        Spacer(
+            modifier = Modifier.height(8.dp)
+        )
+        Box(
+            modifier = Modifier
+                .width(60.dp)
+                .height(16.dp)
+                .clip(RoundedCornerShape(4.dp))
+                .background(brush)
         )
     }
 }

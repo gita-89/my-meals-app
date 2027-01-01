@@ -39,6 +39,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.codedhaara.mealsapp.R
 import com.codedhaara.mealsapp.presentation.viewmodels.HomeViewModel
 import com.codedhaara.mealsapp.presentation.widgets.CategoryListItem
+import com.codedhaara.mealsapp.presentation.widgets.CategoryListItemShimmer
 import com.codedhaara.mealsapp.presentation.widgets.CountryListItem
 import com.codedhaara.mealsapp.presentation.widgets.MealByCountryItem
 import kotlin.collections.listOf
@@ -55,7 +56,7 @@ fun HomeScreen(
 
     val state by viewModel.uiState.collectAsState()
     val loadingStatus = state.isLoading
-
+    val isCategoriesLoading = loadingStatus || state.categories.isEmpty()
 
     Column(
         modifier = modifier
@@ -66,13 +67,19 @@ fun HomeScreen(
         Text("Categories", modifier = Modifier.padding(top = 15.dp, bottom = 15.dp))
 
         LazyRow(modifier = Modifier.padding(bottom = 20.dp)) {
-            items(state.categories) {
-                CategoryListItem(
-                    thumbnail = it.strCategoryThumb,
-                    categoryTitle = it.strCategory,
-                    description = it.strCategoryDescription,
-                    isLoading = loadingStatus,
-                )
+            if (isCategoriesLoading) {
+                items(6) {
+                    CategoryListItemShimmer()
+                }
+            } else {
+                items(state.categories) {
+                    CategoryListItem(
+                        thumbnail = it.strCategoryThumb,
+                        categoryTitle = it.strCategory,
+                        description = it.strCategoryDescription,
+                        isLoading = false,
+                    )
+                }
             }
         }
 
