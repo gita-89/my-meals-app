@@ -2,11 +2,11 @@ package com.codedhaara.mealsapp.presentation.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.codedhaara.mealsapp.data.datasource.RetrofitClient
 import com.codedhaara.mealsapp.domain.entity.Category
 import com.codedhaara.mealsapp.domain.entity.Country
 import com.codedhaara.mealsapp.domain.entity.Meal
 import com.codedhaara.mealsapp.domain.repository.MealsRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,8 +14,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
-import kotlin.time.Duration.Companion.milliseconds
 
 data class HomeUiState(
     val isLoading: Boolean = true,
@@ -23,9 +23,10 @@ data class HomeUiState(
     val countries: List<Country> = emptyList(),
     val mealsByCountry: List<Meal> = emptyList(),
 )
-
-class HomeViewModel : ViewModel() {
-    val mealsRepository = MealsRepository(RetrofitClient)
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val mealsRepository : MealsRepository
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState(isLoading = true))
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
